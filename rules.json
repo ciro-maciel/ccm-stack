@@ -101,6 +101,14 @@
 			"isDefaultOn": true
 		},
 		{
+			"id": "stay-in-scope",
+			"title": "One client per session: never write in another client's folder",
+			"lesson": "02-guardrails",
+			"enforcedBy": "hook",
+			"event": "PreToolUse:Write|Edit|MultiEdit|Bash|PowerShell",
+			"isDefaultOn": true
+		},
+		{
 			"id": "conventional-commits",
 			"title": "Commit messages follow Conventional Commits",
 			"lesson": "02-guardrails",

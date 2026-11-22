@@ -19,6 +19,9 @@ const HELP = `ccm: your CCM Stack
   ccm config get <key>          e.g. ccm config get voice.engine
   ccm config set <key> <value>  e.g. ccm config set language pt-BR
   ccm rule on|off <id>          turn one rule on or off
+  ccm scope [<parent>/<client>|off]
+                                one client per session: writes and commands that reach a sibling
+                                client folder are refused (.ccm-scope at the workspace root)
   ccm voice install             download Phonon for this system (checksum verified)
   ccm voice test [text]         speak a sentence now
   ccm voice on|off              turn the spoken summary on or off
@@ -263,6 +266,25 @@ async function standardsCommand([action, ...rest]) {
 	for (const { pack, isActive, why } of standards.activePacks(root)) print(`${pack.id.padEnd(9)} ${isActive ? 'on ' : 'off'}  ${why}`)
 }
 
+async function scopeCommand([target]) {
+	const { existsSync, statSync, writeFileSync } = await import('node:fs')
+	const { join, relative, resolve, sep } = await import('node:path')
+	const { findScope, SCOPE_FILE } = await import('../lib/scope.js')
+	const current = findScope(process.cwd())
+	if (!target) return print(current ? `${current.folder} (${join(current.root, SCOPE_FILE)})` : `no scope here: every folder is open. Set one with: ccm scope <parent>/<client>`)
+	if (target === 'off') {
+		if (!current) return print('no scope to turn off')
+		rmSync(join(current.root, SCOPE_FILE))
+		return print(`scope off: ${current.folder}`)
+	}
+	const root = current?.root || process.cwd()
+	const folder = relative(root, resolve(process.cwd(), target)).split(sep).join('/')
+	if (folder.startsWith('..') || folder.split('/').length < 2) return print(`a scope is a client folder inside a parent folder, under ${root}: e.g. clients/acme`)
+	if (!existsSync(join(root, folder)) || !statSync(join(root, folder)).isDirectory()) return print(`not a folder: ${join(root, folder)}`)
+	writeFileSync(join(root, SCOPE_FILE), `${folder}\n`)
+	return print(`scope: ${folder} (${join(root, SCOPE_FILE)})`)
+}
+
 async function main() {
 	if (command === 'install') return installCommand(args)
 	if (command === 'check') return checkCommand(args)
@@ -284,6 +306,7 @@ async function main() {
 		return print(`saved: ${saveConfig(setKey(loadConfig(), `rules.${id}`, String(state === 'on')))}`)
 	}
 	if (command === 'voice') return voice(args)
+	if (command === 'scope') return scopeCommand(args)
 	if (command === 'speak') {
 		// Internal: the detached worker started by the Stop hook.
 		const file = args[args.indexOf('--file') + 1]

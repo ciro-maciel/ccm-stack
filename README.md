@@ -14,6 +14,14 @@ One stack for Claude Code, Antigravity, Windsurf, Cursor, Codex, Gemini CLI and 
 /ccm-stack:setup
 ```
 
+Any other agent (Cursor, Codex, Antigravity, Windsurf, Gemini CLI, Copilot), from the project folder, with nothing to install first:
+
+```
+npx github:ciro-maciel/ccm-stack install
+```
+
+It puts the skills where each tool reads them, the principles in `AGENTS.md`, the hooks where the tool has them, and the git hooks. `bunx github:ciro-maciel/ccm-stack install` does the same.
+
 ## What it does
 
 Ask your agent to `git add -A` and it gets this back, instead of committing someone else's half-finished work:
@@ -72,7 +80,7 @@ A real exception says why on its own line: `// ccm: allow <reason>`. The `standa
 | Tool | How CCM Stack gets there |
 |---|---|
 | Claude Code | The plugin: skills, every hook, the voice |
-| Antigravity, Codex, Gemini CLI, Copilot | `ccm install`: skills in the folder each one reads, principles in `AGENTS.md` / `GEMINI.md`, and git hooks |
+| Antigravity, Codex, Gemini CLI, Copilot | `npx github:ciro-maciel/ccm-stack install`: skills in the folder each one reads, principles in `AGENTS.md` / `GEMINI.md`, and git hooks |
 | Cursor, Windsurf (Devin Desktop) | The same, plus a hook adapter that refuses the same shell commands before they run |
 
 Git hooks are the net under all of them: `pre-commit` and `commit-msg` refuse emoji and messages outside Conventional Commits, whoever commits. Skills cover any language; `salesforce` adds Apex and Lightning Web Components. The Cursor and Windsurf adapters follow their published hook formats and are verified by tests here, not yet inside those editors.
@@ -126,6 +134,7 @@ Five lessons of ten minutes. Each takes one real mistake, states the rule that p
 | `know-what-a-change-breaks` | Prove the one fact that makes a change safe | skill [`blast-radius`](skills/blast-radius/SKILL.md) | [Fix with proof](course/03-fix-with-proof.md) |  |
 | `private-repos-stay-private` | A private repository never becomes public | hook (PreToolUse) | [Guardrails](course/02-guardrails.md) |  |
 | `stage-only-your-files` | Commit only your own files, by exact path | hook (PreToolUse) | [Guardrails](course/02-guardrails.md) |  |
+| `stay-in-scope` | One client per session: never write in another client's folder | hook (PreToolUse) | [Guardrails](course/02-guardrails.md) |  |
 | `conventional-commits` | Commit messages follow Conventional Commits | hook (PreToolUse) | [Guardrails](course/02-guardrails.md) |  |
 | `one-package-manager` | One package manager per setup | hook (PreToolUse) | [Guardrails](course/02-guardrails.md) | needs `packageManager` |
 | `sed-word-boundary` | No \b in macOS sed, which silently matches nothing | hook (PreToolUse) | [Guardrails](course/02-guardrails.md) | darwin only |
@@ -151,6 +160,14 @@ Five lessons of ten minutes. Each takes one real mistake, states the rule that p
 | `salesforce-done-right` | Apex is bulk-safe and tested for behavior; every LWC has loading, empty and error | skill [`salesforce`](skills/salesforce/SKILL.md) | [Build for people](course/04-build-for-people.md) |  |
 | `zen-design-system` | Interfaces in Ciro's projects follow Zen: gray only, radius 0, hierarchy by scale | skill [`design-system`](skills/design-system/SKILL.md) | [Build for people](course/04-build-for-people.md) |  |
 <!-- rules:end -->
+
+## Found in the work
+
+Every rule started as a mistake an agent made in real projects, more than once. Three of them:
+
+- **A rename that reached the screen.** Renaming `busca` to `search` with a regex also changed `aria-label="Limpar busca"`, and the page read "Limpar search". A regex cannot tell code from text a person reads. That is in `naming`.
+- **A substitution that did nothing and said nothing.** On macOS, `sed -i '' 's/\bfoo\b/bar/'` matches nothing, prints no error and exits 0, so the agent reports the rename as done. That is the `sed-word-boundary` hook.
+- **A suite green on the laptop, red in CI.** A module mock in the test runner was global and leaked into the next file; only the order CI chose exposed it. That is in `test-truth`, with sabotage as the way to check a test.
 
 ## Measured, not claimed
 

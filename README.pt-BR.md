@@ -14,6 +14,14 @@ Uma stack só para Claude Code, Antigravity, Windsurf, Cursor, Codex, Gemini CLI
 /ccm-stack:setup
 ```
 
+Qualquer outro agente (Cursor, Codex, Antigravity, Windsurf, Gemini CLI, Copilot), da pasta do projeto, sem instalar nada antes:
+
+```
+npx github:ciro-maciel/ccm-stack install
+```
+
+Ele põe as skills onde cada ferramenta lê, os princípios no `AGENTS.md`, os hooks onde a ferramenta tem e os hooks do git. `bunx github:ciro-maciel/ccm-stack install` faz o mesmo.
+
 ## O que ele faz
 
 Peça ao seu agente para rodar `git add -A`, e em vez de fazer o commit do trabalho pela metade de outra pessoa ele recebe isto de volta:
@@ -72,7 +80,7 @@ Uma exceção de verdade diz o motivo na própria linha: `// ccm: allow <motivo>
 | Ferramenta | Como o CCM Stack chega lá |
 |---|---|
 | Claude Code | O plugin: as skills, todos os hooks e a voz |
-| Antigravity, Codex, Gemini CLI, Copilot | `ccm install`: as skills na pasta que cada um lê, os princípios no `AGENTS.md` / `GEMINI.md` e os hooks do git |
+| Antigravity, Codex, Gemini CLI, Copilot | `npx github:ciro-maciel/ccm-stack install`: as skills na pasta que cada um lê, os princípios no `AGENTS.md` / `GEMINI.md` e os hooks do git |
 | Cursor, Windsurf (Devin Desktop) | O mesmo, mais um adaptador de hook que recusa os mesmos comandos antes de rodarem |
 
 Os hooks do git são a rede embaixo de todos: `pre-commit` e `commit-msg` recusam emoji e mensagem fora do Conventional Commits, seja quem for que faça o commit. As skills valem para qualquer linguagem; a `salesforce` acrescenta Apex e Lightning Web Components. Os adaptadores do Cursor e do Windsurf seguem o formato de hook publicado por cada um e estão provados pelos testes daqui, ainda não dentro desses editores.
@@ -112,6 +120,14 @@ Cinco aulas de dez minutos. Cada uma pega um erro real, diz a regra que o evita 
 ## Todas as regras
 
 A lista completa, com o que garante cada uma e a aula que a ensina, está [no README em inglês](README.md#every-rule). Ela é gerada a partir do `rules.json`, então fica sempre igual ao que o pacote faz.
+
+## Achado no trabalho
+
+Cada regra começou como um erro que um agente cometeu em projetos de verdade, mais de uma vez. Três deles:
+
+- **Uma troca de nome que chegou à tela.** Renomear `busca` para `search` com uma regex mudou também o `aria-label="Limpar busca"`, e a página passou a dizer "Limpar search". A regex não distingue código de texto que uma pessoa lê. Isso está na `naming`.
+- **Uma substituição que não fez nada e não avisou.** No macOS, `sed -i '' 's/\bfoo\b/bar/'` não casa nada, não dá erro e sai 0, e o agente relata a troca como feita. Esse é o hook `sed-word-boundary`.
+- **Uma suíte verde no computador e vermelha no CI.** O mock de um módulo no executor de testes era global e vazou para o arquivo seguinte; só a ordem que o CI escolheu mostrou. Isso está na `test-truth`, com a sabotagem como o jeito de conferir um teste.
 
 ## Medido, não prometido
 

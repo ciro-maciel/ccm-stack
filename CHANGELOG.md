@@ -2,6 +2,13 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org).
 
+## [1.9.0] - 2026-11-22
+
+### Added
+
+- `stay-in-scope`: one workspace with several clients or businesses side by side. `ccm scope clients/acme` writes `.ccm-scope` at the workspace root, and from then on a write in a sibling folder (`clients/northwind`), or a command that reaches one, is refused until the person changes the scope. Without the file the rule does nothing.
+- The README says how to install for Cursor, Codex and the other tools in one line, with nothing to install first: `npx github:ciro-maciel/ccm-stack install`. It also tells three of the mistakes the rules came from.
+
 ## [1.8.3] - 2026-11-10
 
 ### Fixed
