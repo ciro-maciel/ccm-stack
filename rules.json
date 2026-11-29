@@ -283,6 +283,14 @@
 			"isDefaultOn": true
 		},
 		{
+			"id": "artifact-with-what-it-lacks",
+			"title": "An artifact gets data, e-mail, uptime or a schedule through a connector, never a rewrite",
+			"lesson": "05-ship-it",
+			"enforcedBy": "skill",
+			"skill": "artifacts",
+			"isDefaultOn": true
+		},
+		{
 			"id": "know-every-customer",
 			"title": "The app's own moments tell where every customer is",
 			"lesson": "05-ship-it",

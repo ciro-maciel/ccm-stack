@@ -22,6 +22,8 @@ npx github:ciro-maciel/ccm-stack install
 
 Ele põe as skills onde cada ferramenta lê, os princípios no `AGENTS.md`, os hooks onde a ferramenta tem e os hooks do git. `bunx github:ciro-maciel/ccm-stack install` faz o mesmo.
 
+No claude.ai (chat, Cowork e o app desktop): Personalizar, Plugins, Adicionar, Adicionar marketplace, `ciro-maciel/ccm-stack`, e instale o `ccm-stack`. As skills vão junto; os hooks e a voz ficam no Claude Code, onde rodam.
+
 ## O que ele faz
 
 Peça ao seu agente para rodar `git add -A`, e em vez de fazer o commit do trabalho pela metade de outra pessoa ele recebe isto de volta:
@@ -51,7 +53,7 @@ ccm line mcp infrastructure             # os servidores MCP da linha, no Claude 
 
 Depois, `measure` acrescenta o Analytics do Operations (uma linha de script, os números lidos na conversa) e `know-customers` manda os cadastros, ativações e pagamentos do app para o People do Customers, para o agente dizer onde está cada cliente. Cada uma dessas linhas é a mesma conta e pede o código do e-mail uma vez.
 
-A `launch` traz gente com a linha Marketing (uma página, um formulário, um blog, uma newsletter, uma loja, feitos na conversa), e a `connect` dá memória e ferramentas de verdade ao agente com a linha Agents (Brain, Connectors, Universal MCP).
+A `launch` traz gente com a linha Marketing (uma página, um formulário, um blog, uma newsletter, uma loja, feitos na conversa), e a `connect` dá memória e ferramentas de verdade ao agente com a linha Agents (Brain, Connectors, Universal MCP). A `artifacts` dá a um artefato do Claude o que ele não faz sozinho (dados que você leva embora, e-mail, saber se o site caiu, uma tarefa agendada) pelos conectores do Infrastructure, e diz quando ele deve continuar como está.
 
 O `ccm line facts` mostra o que é grátis, quanto custa cada plano e uma alternativa de outra empresa, para o agente citar o preço como está escrito, sem chutar. Toda chamada à linha se identifica como `ccm-stack/<versão>` no cabeçalho User-Agent e não manda mais nada sobre você ou o seu projeto.
 
@@ -80,6 +82,7 @@ Uma exceção de verdade diz o motivo na própria linha: `// ccm: allow <motivo>
 | Ferramenta | Como o CCM Stack chega lá |
 |---|---|
 | Claude Code | O plugin: as skills, todos os hooks e a voz |
+| claude.ai chat, Cowork, app desktop | O mesmo plugin pelo marketplace: só as skills |
 | Antigravity, Codex, Gemini CLI, Copilot | `npx github:ciro-maciel/ccm-stack install`: as skills na pasta que cada um lê, os princípios no `AGENTS.md` / `GEMINI.md` e os hooks do git |
 | Cursor, Windsurf (Devin Desktop) | O mesmo, mais um adaptador de hook que recusa os mesmos comandos antes de rodarem |
 

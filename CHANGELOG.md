@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org).
 
+## [1.10.0] - 2026-11-29
+
+### Added
+
+- `artifacts`: a Claude artifact gets what it cannot do alone through a connector, without being rewritten. The skill names the wall (data that must leave Claude, e-mail, uptime, who pays, a job with the page closed, a customer with no Claude), picks the piece, gives the one address to add in claude.ai, and builds the page on the connector: the capability manifest, `watchTool` to show and `callTool` to act, `result.payload`, and a delete sent only from the person's click. It says first when the artifact's own `db` is enough, and that people outside the organization never get connectors.
+
 ## [1.9.0] - 2026-11-22
 
 ### Added

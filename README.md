@@ -22,6 +22,8 @@ npx github:ciro-maciel/ccm-stack install
 
 It puts the skills where each tool reads them, the principles in `AGENTS.md`, the hooks where the tool has them, and the git hooks. `bunx github:ciro-maciel/ccm-stack install` does the same.
 
+In claude.ai (chat, Cowork and the desktop app): Customize, Plugins, Add, Add marketplace, `ciro-maciel/ccm-stack`, then install `ccm-stack`. The skills come along; hooks and the voice stay in Claude Code, where they run.
+
 ## What it does
 
 Ask your agent to `git add -A` and it gets this back, instead of committing someone else's half-finished work:
@@ -51,7 +53,7 @@ ccm line mcp infrastructure             # the line's MCP servers, in Claude Code
 
 Then `measure` adds Operations Analytics (one script line, numbers read in the conversation) and `know-customers` sends the app's sign-ups, activations and payments to Customers People, so the agent can tell where each customer is. Each of those lines is the same account and asks for the e-mail code once.
 
-`launch` brings people with the Marketing line (a page, a form, a blog, a newsletter, a store, built in the conversation), and `connect` gives the agent memory and real tools with the Agents line (Brain, Connectors, Universal MCP).
+`launch` brings people with the Marketing line (a page, a form, a blog, a newsletter, a store, built in the conversation), and `connect` gives the agent memory and real tools with the Agents line (Brain, Connectors, Universal MCP). `artifacts` gives a Claude artifact what it cannot do alone (data you can take away, e-mail, uptime, a schedule) through the Infrastructure connectors, and says when it should stay as it is.
 
 `ccm line facts` prints what is free, what each plan costs and an alternative from another company, so the agent quotes prices as written instead of guessing. Every call to the line identifies itself as `ccm-stack/<version>` in the User-Agent header and sends nothing else about you or your project.
 
@@ -80,6 +82,7 @@ A real exception says why on its own line: `// ccm: allow <reason>`. The `standa
 | Tool | How CCM Stack gets there |
 |---|---|
 | Claude Code | The plugin: skills, every hook, the voice |
+| claude.ai chat, Cowork, desktop app | The same plugin from the marketplace: the skills only |
 | Antigravity, Codex, Gemini CLI, Copilot | `npx github:ciro-maciel/ccm-stack install`: skills in the folder each one reads, principles in `AGENTS.md` / `GEMINI.md`, and git hooks |
 | Cursor, Windsurf (Devin Desktop) | The same, plus a hook adapter that refuses the same shell commands before they run |
 
@@ -156,6 +159,7 @@ Five lessons of ten minutes. Each takes one real mistake, states the rule that p
 | `measure-what-is-live` | Every live address is measured, and its numbers are read in the conversation | skill [`measure`](skills/measure/SKILL.md) | [Ship it](course/05-ship-it.md) |  |
 | `launch-with-the-line` | Bring people with a page, a form or a post made in the conversation | skill [`launch`](skills/launch/SKILL.md) | [Ship it](course/05-ship-it.md) |  |
 | `connect-your-agent` | Give the agent memory and real tools, proved by one real answer | skill [`connect`](skills/connect/SKILL.md) | [Ship it](course/05-ship-it.md) |  |
+| `artifact-with-what-it-lacks` | An artifact gets data, e-mail, uptime or a schedule through a connector, never a rewrite | skill [`artifacts`](skills/artifacts/SKILL.md) | [Ship it](course/05-ship-it.md) |  |
 | `know-every-customer` | The app's own moments tell where every customer is | skill [`know-customers`](skills/know-customers/SKILL.md) | [Ship it](course/05-ship-it.md) |  |
 | `salesforce-done-right` | Apex is bulk-safe and tested for behavior; every LWC has loading, empty and error | skill [`salesforce`](skills/salesforce/SKILL.md) | [Build for people](course/04-build-for-people.md) |  |
 | `zen-design-system` | Interfaces in Ciro's projects follow Zen: gray only, radius 0, hierarchy by scale | skill [`design-system`](skills/design-system/SKILL.md) | [Build for people](course/04-build-for-people.md) |  |
