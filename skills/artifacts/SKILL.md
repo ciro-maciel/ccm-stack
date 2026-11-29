@@ -13,7 +13,7 @@ In the browser an artifact makes no web request. Its only way out is the viewer'
 
 | What the artifact is missing | Piece | What it does not do |
 |---|---|---|
-| Data the person can take away, shared by the team | Storage: documents and collections through the connector; the whole instance exports to SQLite in the panel | No binary file through the connector: text up to 256 KB only |
+| Data the person can take away | Storage: documents and collections through the connector; the whole instance exports to SQLite in the panel | Each viewer reaches their own account's instance, so it is not a sheet the team fills together; no binary file through the connector, text up to 256 KB only |
 | "Send this by e-mail" | Messages: sends from the person's own domain | The domain must be verified first |
 | "Run every morning even if nobody opens it" | Functions: a scheduled function; the artifact only shows its result | The artifact itself never runs closed |
 | "Is my site up?" | Monitors: the list, the state and "check now" | The alert comes from Monitors, not from the page |
