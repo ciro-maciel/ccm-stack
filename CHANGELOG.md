@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org).
 
+## [1.10.1] - 2026-12-02
+
+### Fixed
+
+- The Fish voice speaks again on an account without credit. With no `voice.model` set it asked for `s1`, which is paid only, and Fish answered 402; it now asks for Fish's free model (`s2.1-pro-free`) first and the paid `s2.1-pro` only when Fish refuses the free one.
+
 ## [1.10.0] - 2026-11-29
 
 ### Added
